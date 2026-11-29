@@ -45,3 +45,27 @@
 - [x] **Paso 6: Documentación y evidencias del taller**
   - [x] Crear `frontend-base/agente/README.md` con guía reproducible y resultados comprobados.
   - [x] Verificar que `.env` y credenciales queden fuera de Git.
+
+---
+
+# Taller 4: cNFTs con Bubblegum V2 · Reconocimientos comprimidos
+
+- [x] **Paso 1: Preparar rama `taller-4-reconocimientos-cnft` desde `main`**
+  - [x] Crear rama independiente `taller-4-reconocimientos-cnft` desde `main`.
+  - [x] Comprobar existencia de `frontend-base/.env` (pendiente configurar Helius Devnet DAS).
+- [x] **Paso 2: Instalar dependencias Bubblegum V2 + Core + DAS + Umi**
+  - [x] Instalar `@metaplex-foundation/mpl-bubblegum`, `@metaplex-foundation/mpl-core`, `@metaplex-foundation/digital-asset-standard-api`, `@metaplex-foundation/umi`, `@metaplex-foundation/umi-bundle-defaults` y `@metaplex-foundation/umi-web3js-adapters`.
+- [x] **Paso 3: Crear metadata pública y módulos cNFT**
+  - [x] Crear `metadata/reconocimiento.json`.
+  - [x] Implementar `src/solana/certificados.ts`, `src/solana/certificadoCnft.ts` y `src/solana/reconocimientosCnft.ts`.
+- [x] **Paso 4: Integrar UI de Reconocimientos cNFT**
+  - [x] Crear `src/components/CertificadosCnft.tsx`.
+  - [x] Actualizar `src/components/Registro.tsx` (conservando `eliminar_cliente` y el flujo sin cNFT).
+  - [x] Actualizar `src/App.tsx` añadiendo la vista `Reconocimientos cNFT`.
+- [x] **Paso 5: Pruebas unitarias y verificación (`npm run verificar`)**
+  - [x] Añadir pruebas unitarias en `tests/certificados-cnft.test.ts` (límite 32 bytes del nombre cNFT, plugin `BubblegumV2`, 1 solo firmante en TX atómica y límite 1232 bytes).
+  - [x] Ejecutar `npm run verificar` (`tsc -b`, `test`, `comprobar:idl`, `vite build`) sin errores.
+- [ ] **Paso 6: Configurar Helius DAS, recorrido Devnet, `getAsset`, comparación de costos y publicación**
+  - [ ] Configurar `VITE_SOLANA_RPC_URL` con Helius Devnet en `frontend-base/.env` (excluido de Git).
+  - [ ] Ejecutar el recorrido completo en Devnet (validar/crear árbol público, crear colección `BubblegumV2`, venta + cNFT en 1 TX, consulta DAS `getAssetsByGroup` + `getAsset`, compra sin emitir, hito 3, devolución + recompra sin duplicar, emisión de pendiente con medición de costo SOL).
+  - [ ] Documentar evidencias y comparación cuantitativa vs Core (`0.00418716 SOL`) en `frontend-base/docs/TALLER-4-CNFT.md`, hacer commit y push en `taller-4-reconocimientos-cnft`.
