@@ -45,3 +45,26 @@
 - [x] **Paso 6: Documentación y evidencias del taller**
   - [x] Crear `frontend-base/agente/README.md` con guía reproducible y resultados comprobados.
   - [x] Verificar que `.env` y credenciales queden fuera de Git.
+
+---
+
+# Taller 2: Tokens SPL y Token Extensions · Cashback para el registro de ventas
+
+- [x] **Paso 1: Preparar rama `taller-2-cashback` y verificar contrato IDL**
+  - [x] Crear rama `taller-2-cashback` desde `main`.
+  - [x] Confirmar cliente Codama y compatibilidad de instrucciones y estilos.
+- [x] **Paso 2: Instalar dependencias Token-2022 en `frontend-base/`**
+  - [x] Instalar `@solana/spl-token@^0.4.15` y `@solana/spl-token-metadata@^0.1.6`.
+- [x] **Paso 3: Implementar lógica de cashback y lealtad**
+  - [x] Crear `frontend-base/src/solana/cashback.ts` (instrucciones Token-2022 puras).
+  - [x] Crear `frontend-base/src/solana/lealtad.ts` (combinación de instrucciones, validaciones y envío).
+- [x] **Paso 4: Integrar interfaz de Cashback en el frontend**
+  - [x] Crear `frontend-base/src/components/Cashback.tsx`.
+  - [x] Actualizar `frontend-base/src/components/Registro.tsx` conservando `eliminar_cliente` y el flujo sin cashback.
+  - [x] Actualizar `frontend-base/src/App.tsx` para añadir la vista Cashback al menú.
+- [x] **Paso 5: Pruebas unitarias y verificación completa**
+  - [x] Añadir pruebas unitarias para `cashback.ts` en `frontend-base/tests/cashback.test.ts`.
+  - [x] Ejecutar `npm run verificar` (`typecheck`, `test` y `build`) sin errores.
+- [x] **Paso 6: Documentación y recorrido en Devnet**
+  - [x] Crear `frontend-base/docs/TALLER-2-CASHBACK.md` (guía reproducible, autoridades, limitaciones y tabla de evidencias).
+  - [x] Ejecutar recorrido en Devnet desde `npm run dev` con Solflare (crear token + reserva, venta con cashback, saldo, rechazo por duplicado, devolución con recuperación y venta sin cashback) y registrar firmas.
