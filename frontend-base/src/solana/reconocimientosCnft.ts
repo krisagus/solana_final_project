@@ -55,11 +55,11 @@ export async function validarArbol(arbol: string, wallet: string) {
   return info;
 }
 
-/** Crea un arbol PUBLICO (lo hace el mentor una vez y comparte su direccion). */
-export async function crearArbolPublico(wallet: WalletFirma, connection: Connection, opciones?: OpcionesEnvio) {
+/** Crea un arbol PUBLICO (por defecto 5/8 = 32 hojas para practica economica; 14/64 = 16,384 hojas para aula). */
+export async function crearArbolPublico(wallet: WalletFirma, connection: Connection, opciones?: OpcionesEnvio, profundidad = 5, buffer = 8) {
   if (!wallet.publicKey) throw new Error('Conecta tu wallet primero.');
   await comprobarDevnet(connection);
-  const a = await ixsArbol(umi, wallet.publicKey);
+  const a = await ixsArbol(umi, wallet.publicKey, profundidad, buffer);
   const antes = await connection.getBalance(wallet.publicKey, 'confirmed').catch(() => null);
   const firma = await enviarTx(a.ixs, wallet, connection, opciones, [a.firmante]);
   const despues = await connection.getBalance(wallet.publicKey, 'confirmed').catch(() => null);

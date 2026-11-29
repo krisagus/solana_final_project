@@ -65,7 +65,7 @@
 - [x] **Paso 5: Pruebas unitarias y verificación (`npm run verificar`)**
   - [x] Añadir pruebas unitarias en `tests/certificados-cnft.test.ts` (límite 32 bytes del nombre cNFT, plugin `BubblegumV2`, 1 solo firmante en TX atómica y límite 1232 bytes).
   - [x] Ejecutar `npm run verificar` (`tsc -b`, `test`, `comprobar:idl`, `vite build`) sin errores.
-- [ ] **Paso 6: Configurar Helius DAS, recorrido Devnet, `getAsset`, comparación de costos y publicación**
-  - [ ] Configurar `VITE_SOLANA_RPC_URL` con Helius Devnet en `frontend-base/.env` (excluido de Git).
-  - [ ] Ejecutar el recorrido completo en Devnet (validar/crear árbol público, crear colección `BubblegumV2`, venta + cNFT en 1 TX, consulta DAS `getAssetsByGroup` + `getAsset`, compra sin emitir, hito 3, devolución + recompra sin duplicar, emisión de pendiente con medición de costo SOL).
-  - [ ] Documentar evidencias y comparación cuantitativa vs Core (`0.00418716 SOL`) en `frontend-base/docs/TALLER-4-CNFT.md`, hacer commit y push en `taller-4-reconocimientos-cnft`.
+- [x] **Paso 6: Configurar Helius DAS, recorrido Devnet, `getAsset`, comparación de costos y publicación**
+  - [x] Configurar `VITE_SOLANA_RPC_URL` con Helius Devnet en `frontend-base/.env` (excluido de Git).
+  - [x] Ejecutar el recorrido completo en Devnet (validar/crear árbol público, crear colección `BubblegumV2`, venta + cNFT en 1 TX, consulta DAS `getAssetsByGroup` + `getAsset`, compra sin emitir, hito 3, devolución + recompra sin duplicar, emisión de pendiente con medición de costo SOL).
+  - [x] Documentar evidencias y comparación cuantitativa vs Core (`0.00418716 SOL`) en `frontend-base/docs/TALLER-4-CNFT.md`, hacer commit y push en `taller-4-reconocimientos-cnft`.

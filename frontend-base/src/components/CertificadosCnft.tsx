@@ -55,11 +55,11 @@ export function CertificadosCnft() {
 
   const usarArbol = () => ejecutar(async () => { setInfoArbol(await validarArbol(arbol, dueno)); return null; });
 
-  const crearArbol = () => ejecutar(async () => {
-    const r = await crearArbolPublico(wallet, connection, estado);
+  const crearArbol = (profundidad = 5, buffer = 8) => ejecutar(async () => {
+    const r = await crearArbolPublico(wallet, connection, estado, profundidad, buffer);
     setArbol(r.arbol);
     setInfoArbol(await validarArbol(r.arbol, dueno).catch(() => null));
-    return { texto: `Árbol público creado: ${r.arbol}. ${r.costoSol === null ? 'Medición no disponible.' : 'Costo estimado: ' + r.costoSol.toFixed(4) + ' SOL.'} Comparte su dirección.`, firma: r.firma };
+    return { texto: `Árbol público (${profundidad}/${buffer}) creado: ${r.arbol}. ${r.costoSol === null ? 'Medición no disponible.' : 'Costo estimado: ' + r.costoSol.toFixed(6) + ' SOL.'}`, firma: r.firma };
   });
 
   const crear = (evento: React.FormEvent) => { evento.preventDefault(); ejecutar(async () => {
@@ -103,9 +103,12 @@ export function CertificadosCnft() {
             <label>Dirección de la colección<input value={coleccionExistente} onChange={(e) => setColeccionExistente(e.target.value)} spellCheck={false} /></label>
             <button className="button secondary" disabled={ocupado || !coleccionExistente.trim() || !arbol.trim() || !uri.trim()} onClick={usarColeccion}>Usar esta colección</button>
           </details>
-          <details className="technical-details"><summary>Crear un árbol público (lo hace el mentor una vez)</summary>
-            <p className="help">Profundidad 14 y buffer 64: 16,384 cNFTs por ≈ 0.22 SOL de renta. Cualquier wallet podrá emitir en él.</p>
-            <button className="button secondary" disabled={ocupado} onClick={crearArbol}>Crear árbol público</button>
+          <details className="technical-details"><summary>Crear un árbol público de práctica</summary>
+            <p className="help">Práctica económica (5/8): 32 cNFTs por ≈ 0.012 SOL. Referencia de aula (14/64): 16,384 cNFTs por ≈ 0.16 SOL.</p>
+            <div className="two-fields">
+              <button type="button" className="button secondary" disabled={ocupado} onClick={() => crearArbol(5, 8)}>Crear árbol 5/8 (32 hojas)</button>
+              <button type="button" className="button secondary" disabled={ocupado} onClick={() => crearArbol(14, 64)}>Crear árbol 14/64 (16,384)</button>
+            </div>
           </details>
         </> : <>
           <p className="label">Colección</p><a href={enlaceCuenta(config.coleccion)} target="_blank" rel="noreferrer"><code className="address">{config.coleccion}</code></a>
