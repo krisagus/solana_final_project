@@ -45,3 +45,27 @@
 - [x] **Paso 6: Documentación y evidencias del taller**
   - [x] Crear `frontend-base/agente/README.md` con guía reproducible y resultados comprobados.
   - [x] Verificar que `.env` y credenciales queden fuera de Git.
+
+---
+
+# Taller 3: NFTs con Metaplex Core · Reconocimientos por compras
+
+- [x] **Paso 1: Preparar rama `taller-3-reconocimientos` desde `main` y comprobar IDL**
+  - [x] Crear rama independiente `taller-3-reconocimientos` desde `main`.
+  - [x] Confirmar `npm run comprobar:idl` en `frontend-base/`.
+- [x] **Paso 2: Instalar dependencias Metaplex Core + Umi**
+  - [x] Instalar `@metaplex-foundation/mpl-core`, `@metaplex-foundation/umi`, `@metaplex-foundation/umi-bundle-defaults` y `@metaplex-foundation/umi-web3js-adapters`.
+- [x] **Paso 3: Crear metadata pública y módulos Core**
+  - [x] Crear `metadata/reconocimiento.json` con imagen pública HTTPS.
+  - [x] Implementar `src/solana/certificados.ts`, `src/solana/certificadoCore.ts` y `src/solana/reconocimientos.ts`.
+- [x] **Paso 4: Integrar UI de Reconocimientos**
+  - [x] Crear `src/components/Certificados.tsx`.
+  - [x] Actualizar `src/components/Registro.tsx` (conservando `eliminar_cliente` y el flujo sin reconocimiento).
+  - [x] Actualizar `src/App.tsx` añadiendo la vista `Reconocimientos`.
+- [x] **Paso 5: Pruebas unitarias y verificación (`npm run verificar`)**
+  - [x] Añadir pruebas unitarias en `tests/certificados.test.ts` (hitos, URI, plugins Core, tamaño de TX atómica).
+  - [x] Ejecutar `npm run verificar` (`tsc -b`, `test`, `comprobar:idl`, `vite build`) sin errores.
+- [ ] **Paso 6: Recorrido completo en Devnet, medición de costo y publicación**
+  - [ ] Publicar `metadata/reconocimiento.json` en GitHub y validar acceso público HTTPS.
+  - [ ] Ejecutar el recorrido en Devnet con Solflare (colección, hito 1 con venta, compra 2 sin emitir, hito 3 con venta, devolución + recompra sin duplicar, rechazo por SKU duplicado, emisión de pendiente con medición de costo SOL).
+  - [ ] Documentar evidencias en `frontend-base/docs/TALLER-3-RECONOCIMIENTOS.md`, hacer commit y push en `taller-3-reconocimientos`.
