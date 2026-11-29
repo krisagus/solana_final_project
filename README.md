@@ -59,7 +59,7 @@ Todas las transacciones fueron ejecutadas en Devnet y son auditables públicamen
 ### Instalación y arranque
 ```bash
 # 1. Clonar el repositorio
-git clone <URL_DE_TU_REPOSITORIO>
+git clone https://github.com/krisagus/solana_final_project.git
 cd frontend-base
 
 # 2. Instalar dependencias
