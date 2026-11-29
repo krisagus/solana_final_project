@@ -18,5 +18,30 @@
   - [x] Ejecutar y documentar los casos de rechazo (falta de autoridad, precondiciones de baja con ventas activas, monto = 0).
 - [ ] **Fase 5: Documentación (README), Demo y Entrega**
   - [x] Redactar el `README.md` completo según los criterios de acreditación.
-  - [ ] Grabar el video demo (60-90 segundos) en local/Codespaces mostrando la wallet y la UI.
+  - [x] Grabar el video demo (60-90 segundos) en local/Codespaces mostrando la wallet y la UI.
   - [ ] Completar el formulario de entrega en Airtable.
+
+---
+
+# Taller 1: Solana Agent · Asistente de consulta para el registro de ventas
+
+- [x] **Paso 1: Verificar proyecto base y cliente Codama**
+  - [x] Confirmar `npm run comprobar:idl` en `frontend-base/`.
+  - [x] Validar versión de Node.js (`v22.23.3`) y estructura de `pdas.ts` + cliente generado.
+- [x] **Paso 2: Crear espacio del agente (`frontend-base/agente/`)**
+  - [x] Configurar `package.json`, `tsconfig.json`, `.gitignore` y `.env.example`.
+  - [x] Implementar `tools/resumenNegocio.ts`, `actions/resumenNegocio.ts` y plugin `index.ts`.
+  - [x] Implementar `src/agent.ts` y `src/prueba.ts`.
+- [x] **Paso 3: Instalar dependencias y validar TypeScript**
+  - [x] Ejecutar `npm install` dentro de `frontend-base/agente/`.
+  - [x] Verificar compilación con `npx tsc -p .`.
+- [x] **Paso 4: Prueba directa de lectura en Devnet (sin IA)**
+  - [x] Configurar `agente/.env` con `RPC_URL`, `NEGOCIO` y `OWNER`.
+  - [x] Ejecutar `npx tsx src/prueba.ts` y contrastar el JSON con el estado real en Devnet.
+  - [x] Comprobar el caso sin registro (`existe: false`).
+- [x] **Paso 5: Conectar API LLM compatible y probar el asistente**
+  - [x] Configurar `LLM_BASE_URL`, `LLM_MODEL` y `LLM_API_KEY` en `agente/.env`.
+  - [x] Ejecutar `npm start` y contrastar las respuestas de la IA con la prueba directa (incluyendo caso sin registro).
+- [x] **Paso 6: Documentación y evidencias del taller**
+  - [x] Crear `frontend-base/agente/README.md` con guía reproducible y resultados comprobados.
+  - [x] Verificar que `.env` y credenciales queden fuera de Git.
