@@ -8,6 +8,7 @@ import "@solana/wallet-adapter-react-ui/styles.css";
 
 import { ENDPOINT } from "./solana/conexion";
 import App from "./App";
+import { VentaRapida } from "./components/VentaRapida";
 import "./index.css";
 
 /*
@@ -30,7 +31,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     <ConnectionProvider endpoint={ENDPOINT}>
       <WalletProvider wallets={[]} autoConnect>
         <WalletModalProvider>
-          <App />
+          {window.location.pathname === "/venta-rapida" ? <VentaRapida /> : <App />}
         </WalletModalProvider>
       </WalletProvider>
     </ConnectionProvider>

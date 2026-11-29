@@ -45,3 +45,28 @@
 - [x] **Paso 6: Documentación y evidencias del taller**
   - [x] Crear `frontend-base/agente/README.md` con guía reproducible y resultados comprobados.
   - [x] Verificar que `.env` y credenciales queden fuera de Git.
+
+---
+
+# Taller 5: Solana Actions y Blinks · Venta rápida
+
+- [x] **Paso 1: Preparar rama `taller-5-blinks` y verificar base**
+  - [x] Crear rama independiente `taller-5-blinks` desde `main`.
+  - [x] Comprobar Node `v22.23.3` y coherencia del IDL (`npm run comprobar:idl`).
+- [x] **Paso 2: Implementar backend de la Action y configuración**
+  - [x] Crear `frontend-base/taller-blinks/action.ts`, `servidor.ts` y `tsconfig.json`.
+  - [x] Configurar scripts `blink:api` y `blink:verificar` en `package.json`, proxy CORS en `vite.config.ts` e icono `public/cafe.svg`.
+  - [x] Crear `.env.blink.example` (versionado) y `.env.blink.local` (ignorado por Git).
+- [x] **Paso 3: Implementar tarjeta Blink y pruebas automatizadas**
+  - [x] Crear `frontend-base/src/components/VentaRapida.tsx` y enlazar `/venta-rapida` en `main.tsx` y `App.tsx`.
+  - [x] Crear `frontend-base/tests/blink.test.ts` y validar `npm run blink:verificar`.
+- [x] **Paso 4: Comprobar API HTTP (GET, OPTIONS y POST)**
+  - [x] Arrancar `blink:api` (`127.0.0.1:8787`) y Vite (`http://localhost:5174`).
+  - [x] Verificar `GET /actions.json` (200), `GET /api/actions/venta-rapida` (200), `OPTIONS` (204 + CORS/headers), `POST` inválido (400) y wallet ajena (403).
+- [x] **Paso 5: Firmar y verificar el antes y el después en Devnet**
+  - [x] Cancelar el primer intento y confirmar que Cliente `#2` (Ana) no cambia (`compras: 1`).
+  - [x] Aprobar en Solflare (`CAF01`, 50 unidades), verificar firma en Explorer Devnet (`5MDwmq4U...`, `err: null`) e incremento `1 -> 2` en el Registro.
+  - [x] Comprobar rechazos `409` (SKU duplicado) y `403` (wallet ajena) sin cambio de estado.
+- [x] **Paso 6: Documentación, limpieza y publicación en GitHub**
+  - [x] Crear `frontend-base/docs/TALLER-5-BLINKS.md` con guía reproducible y evidencias reales de Devnet.
+  - [x] Confirmar que `.env.blink.local` y `.env` están excluidos de Git, hacer commit y `git push -u origin taller-5-blinks`.

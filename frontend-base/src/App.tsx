@@ -29,6 +29,7 @@ export default function App() {
       <a className="brand" href="#" onClick={(e) => e.preventDefault()}><span className="brand-mark">W</span><span>WayLearn<span className="brand-caption">SOLANA ENGINEERING TRACK</span></span></a>
       <p className="sidebar-label">REGISTRO DE VENTAS</p>
       <nav aria-label="Secciones de la aplicación">
+        <a className="nav-item" href="/venta-rapida">Venta rápida · Blink</a>
         <button className={vista === 'conexion' ? 'nav-item selected' : 'nav-item'} disabled={ocupado} onClick={() => setVista('conexion')}><Icono tipo="conexion" /> Conexión</button>
         <button className={vista === 'registro' ? 'nav-item selected' : 'nav-item'} disabled={ocupado || soloDia3} onClick={() => setVista('registro')}><Icono tipo="registro" /> Registro de ventas{soloDia3 && <small>Día 4</small>}</button>
       </nav>
