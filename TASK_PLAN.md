@@ -65,7 +65,7 @@
 - [x] **Paso 5: Pruebas unitarias y verificación (`npm run verificar`)**
   - [x] Añadir pruebas unitarias en `tests/certificados.test.ts` (hitos, URI, plugins Core, tamaño de TX atómica).
   - [x] Ejecutar `npm run verificar` (`tsc -b`, `test`, `comprobar:idl`, `vite build`) sin errores.
-- [ ] **Paso 6: Recorrido completo en Devnet, medición de costo y publicación**
-  - [ ] Publicar `metadata/reconocimiento.json` en GitHub y validar acceso público HTTPS.
-  - [ ] Ejecutar el recorrido en Devnet con Solflare (colección, hito 1 con venta, compra 2 sin emitir, hito 3 con venta, devolución + recompra sin duplicar, rechazo por SKU duplicado, emisión de pendiente con medición de costo SOL).
-  - [ ] Documentar evidencias en `frontend-base/docs/TALLER-3-RECONOCIMIENTOS.md`, hacer commit y push en `taller-3-reconocimientos`.
+- [x] **Paso 6: Recorrido completo en Devnet, medición de costo y publicación**
+  - [x] Publicar `metadata/reconocimiento.json` en GitHub y validar acceso público HTTPS.
+  - [x] Ejecutar el recorrido en Devnet con Solflare (colección, hito 1 con venta, compra 2 sin emitir, hito 3 con venta, devolución + recompra sin duplicar, rechazo por SKU duplicado, emisión de pendiente con medición de costo SOL).
+  - [x] Documentar evidencias en `frontend-base/docs/TALLER-3-RECONOCIMIENTOS.md`, hacer commit y push en `taller-3-reconocimientos`.

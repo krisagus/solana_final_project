@@ -67,28 +67,48 @@ https://raw.githubusercontent.com/krisagus/solana_final_project/taller-3-reconoc
 
 ## 4. Evidencias Verificadas en Solana Devnet
 
-> **Estado actual:** Implementación, 12 pruebas unitarias (`tests/integracion-cliente.test.ts` + `tests/certificados.test.ts`), verificación de tipos (`tsc -b`), coherencia IDL y `vite build` completadas. Pendiente ejecutar el recorrido en Devnet con Solflare y registrar las firmas + medición de costo en SOL.
+Todas las operaciones fueron ejecutadas en **Solana Devnet** con Solflare y verificadas mediante RPC (`getTransaction`) y el SDK oficial `@metaplex-foundation/mpl-core` (`fetchCollection` y `fetchAssetsByCollection`), además de `npm run verificar` (`tsc -b`, 12/12 pruebas unitarias, `comprobar:idl` y `vite build`).
 
-* **Program ID (Registro):** `AFAyoCUgudQWLQAZCn5fSFHKpBqYYubfEV3ZZvUx1dvF`
+### Cuentas y metadata pública verificadas
+* **Cluster:** Solana Devnet (`https://api.devnet.solana.com`)
+* **Program ID (Registro):** [`AFAyoCUgudQWLQAZCn5fSFHKpBqYYubfEV3ZZvUx1dvF`](https://explorer.solana.com/address/AFAyoCUgudQWLQAZCn5fSFHKpBqYYubfEV3ZZvUx1dvF?cluster=devnet)
 * **Metaplex Core Program:** `CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d`
-* **Registro:** `Cafe WayLearn D5` (`8ja2i1wfJomwRKVper4PY4Qcz45uutQABSJ9RgXUwMri`)
-* **Autoridad / Pagador:** `Cg92r9XbPtmreFy37whsCcy6ek5fCoM6bEqAygQvZERG`
-* **Metadata JSON pública:** `https://raw.githubusercontent.com/krisagus/solana_final_project/taller-3-reconocimientos/metadata/reconocimiento.json`
-* **Colección Core creada:** `_PENDIENTE_`
-* **Wallet beneficiaria (práctica):** `3UpdhZyDqHiyevv1YaZN7ed8nqSvWBatQNnm9zLLQLNW`
+* **Registro (`Cafe WayLearn D5`):** [`8ja2i1wfJomwRKVper4PY4Qcz45uutQABSJ9RgXUwMri`](https://explorer.solana.com/address/8ja2i1wfJomwRKVper4PY4Qcz45uutQABSJ9RgXUwMri?cluster=devnet)
+* **Autoridad / Pagador (Negocio):** `Cg92r9XbPtmreFy37whsCcy6ek5fCoM6bEqAygQvZERG`
+* **Wallet beneficiaria (práctica, nunca firma):** `3UpdhZyDqHiyevv1YaZN7ed8nqSvWBatQNnm9zLLQLNW`
+* **Metadata JSON pública (HTTP `200`) + Imagen PNG (HTTP `200`, `image/png`):**  
+  `https://raw.githubusercontent.com/krisagus/solana_final_project/taller-3-reconocimientos/metadata/reconocimiento.json`
+* **Colección Core creada:** [`8789Ufs4quZDRWFiBMkctnqWsEE5z6Envg7tX4c5i6Sm`](https://explorer.solana.com/address/8789Ufs4quZDRWFiBMkctnqWsEE5z6Envg7tX4c5i6Sm?cluster=devnet) (`updateAuthority: Cg92r9XbPtmreFy37whsCcy6ek5fCoM6bEqAygQvZERG`)
 
-| Paso | Operación | Resultado esperado | Firma / Asset en Explorer |
+### Recorrido completo comprobado en Devnet
+
+| Paso | Operación | Resultado verificado en Devnet | Firma / Asset en Explorer |
 | :--- | :--- | :--- | :--- |
-| **1** | Crear colección en **Reconocimientos** | Colección `Reconocimientos Cafe WayLearn D5` con autoridad del negocio y URI pública | `_PENDIENTE_` |
-| **2** | Crear cliente ficticio (`Mateo`) + 1.ª venta (`MTC01`) con wallet beneficiaria | 1 TX atómica (`RegistrarVenta` + creación Asset Core Hito 1) | `_PENDIENTE_` |
-| **3** | 2.ª venta (`MTC02`) con la misma wallet beneficiaria | Solo `RegistrarVenta` (sin crear Asset); muestra próximo hito `3 compras` | `_PENDIENTE_` |
-| **3b** | Prueba de rechazo por SKU duplicado (`MTC02`) estando en 2 compras | Rechazo en simulación/preflight; contador sigue en `2` y sin nuevo Asset | `_PENDIENTE_` |
-| **4** | 3.ª venta (`MTC03`) con la misma wallet beneficiaria | 1 TX atómica (`RegistrarVenta` + Asset Core Hito 3) | `_PENDIENTE_` |
-| **5** | Devolución de `MTC03` (3→2) + nueva venta `MTC04` (2→3) con misma wallet | El Asset de Hito 3 permanece y la recompra **no** crea duplicado | `_PENDIENTE_` |
-| **6** | Crear cliente ficticio (`Sofia`) + venta `SOF01` **sin** wallet → emitir en **Pendientes** | Venta original sin NFT + emisión independiente del Asset Hito 1 con medición de costo SOL | `_PENDIENTE_` |
-| **7** | Verificación onchain del Asset (Explorer + lectura RPC/SDK) | Colección, propietario beneficiario, URI, atributos (`hito`, `cliente`, `nombre`, `negocio`, `registro`) y `PermanentFreezeDelegate` (`frozen: true`, `UpdateAuthority`) | `_PENDIENTE_` |
+| **1** | Crear Colección Core (`CreateCollectionV2`) | Colección creada con 2 firmantes (negocio + keypair efímero de colección). Costo: `0.00166608 SOL`. | TX: [`MmPafNYcRnFn1jx9RUAkpWikGxQb...`](https://explorer.solana.com/tx/MmPafNYcRnFn1jx9RUAkpWikGxQbHB1PR16RLtzj2L9dXvAhejuQa3WsRrKRCGHVTzTzpN3ZMoDFCM3CSj3SgxB?cluster=devnet) |
+| **2a** | Crear cliente ficticio `Mateo` (`#5`) + 1.ª venta `MTC01` (`monto: 25`) **sin wallet** | Flujo original sin NFT (`RegistrarVenta` sin Core). Mateo alcanza 1 compra y aparece automáticamente en **Pendientes**. | Alta: [`5EtY5Xycpw2qmPY...`](https://explorer.solana.com/tx/5EtY5Xycpw2qmPYAW7jh8fD8SXy1y7uFuQUoubR5LAFSThEPaqJHYPn4KUp8cL1CDjDbAfzJFDgCBKoxR7jGM81x?cluster=devnet) · Venta: [`2RatkGM5Ex6RfDL...`](https://explorer.solana.com/tx/2RatkGM5Ex6RfDLKaV5iUSsVT8RRQfJBjgmEjp4pCSki5dWt1zArxTKS8Mc17fSNbHZrr9Az4c8T9Rz5SdhYosQn?cluster=devnet) |
+| **2b** | Emitir **Pendiente** de `Mateo` (`#5`, Hito 1) por separado | Emisión independiente (`CreateV2`, `client_signed: false`). **Costo exacto medido: `0.00418716 SOL` (`4,187,160` lamports)**. | TX: [`3t21vG1JpzMtt41...`](https://explorer.solana.com/tx/3t21vG1JpzMtt41mmA4tDF734xQGLhwEgcVE2U1QP2v2qzyypQnNUaErXoU8JWLydt2bTqJSpBsALbXkSJXz611s?cluster=devnet) · Asset: [`68HNTP3SjKr6...`](https://explorer.solana.com/address/68HNTP3SjKr639j8rYjk6jyD1wVa4d4nqLKDrm9FGTTq?cluster=devnet) |
+| **3** | 2.ª venta de `Mateo` (`#5`, `SKU: MTC02`, `monto: 30`) con wallet | Solo ejecuta `RegistrarVenta` (sin Core; no corresponde hito; próximo hito: 3 compras). Colección sigue en `1` Asset. | TX: [`4pt7JHJ6vs3EbPe...`](https://explorer.solana.com/tx/4pt7JHJ6vs3EbPe5w33S4MX8dpDoF6wGy2AA5QQobiqSJC5chYPuFF9CdGXEdvoN2CfGgwfZ4cZcDJTFVSTs4KG1?cluster=devnet) |
+| **4** | Prueba de rechazo por SKU duplicado (`Mateo #5`, `MTC02` con 2 compras) | Rechazo en **simulación / preflight** (sin TX onchain): *"Esa cuenta ya existe. El mismo cliente solo puede tener una venta activa por SKU."* Contador sigue en `2` y colección en `1` Asset. | Simulación / preflight (sin TX) |
+| **5** | 3.ª venta de `Mateo` (`#5`, `SKU: MTC03`, `monto: 40`) con wallet | **1 TX atómica (`RegistrarVenta` + `CreateV2`)**: registra la venta y emite **Reconocimiento 3 compras** en la misma transacción (`client_signed: false`). Colección pasa a `2` Assets. | TX: [`5nCcUgsUdDrqZs7...`](https://explorer.solana.com/tx/5nCcUgsUdDrqZs7dChUgMdSBdDv2MyLVxkV2z9yLab6tDbi5xcHeyxqzn8GFav4LWuGaRYQqD5ERfPGUGKzXJiAE?cluster=devnet) · Asset: [`36ftALKa1oFQ...`](https://explorer.solana.com/address/36ftALKa1oFQyhF3ZxNbMMpibaf1nrc4Ls1yEh39HFNE?cluster=devnet) |
+| **6** | Devolución `MTC03` (3→2) + Recompra `MTC04` (2→3) con misma wallet | La devolución no revoca el Asset de Hito 3 y la recompra solo ejecuta `RegistrarVenta` (sin Core): **no duplica** el reconocimiento (`collection_assets_count` sigue en `2`). | Dev: [`29kNgwQPxxPLchk...`](https://explorer.solana.com/tx/29kNgwQPxxPLchkNzCZD9Z3GmATvXRBnKA93QrzueDs4FKAoNjEkbhfDjWJ5JDYQynKYxRJvsehyqHKASaB8sGH6?cluster=devnet) · Recompra: [`5qqdShXucUWVeBD...`](https://explorer.solana.com/tx/5qqdShXucUWVeBDwo6DLwMwW13phUp8hDb8xPEoNXUgiGKYor4ZBQwSH1SrxeWAgHxU5qKq7JiNVM1teAnT5iemw?cluster=devnet) |
+| **7** | Crear cliente ficticio `Sofia` (`#6`) + 1.ª venta `SOF01` (`monto: 20`) **con wallet** | **1 TX atómica (`RegistrarVenta` + `CreateV2`)**: emite **Reconocimiento 1 compra** propio para Sofía (`client_signed: false`). Demuestra 2 Assets distintos del mismo hito e imagen para dos clientes diferentes (`3` Assets totales). | Alta: [`4WoPWAthAcvvZRV...`](https://explorer.solana.com/tx/4WoPWAthAcvvZRVqn5Dh8vqUTnq2wo1GyGiKehQpp9w3FBr6mgLWXrQBfneiZY3wak5NmAjxZz5KWQBkdD12CMih?cluster=devnet) · TX: [`vtZAJYUrcZMVYDQ...`](https://explorer.solana.com/tx/vtZAJYUrcZMVYDQ96XrRjkiPx91y9X71w3hyEA1Vc6crUUdZZgngszE9tCyyHqrqhpw67Mv4Zdyb5cEvS4qPhnc?cluster=devnet) · Asset: [`BEeLRewXkFUB...`](https://explorer.solana.com/address/BEeLRewXkFUBpYMULuEMbbxMQsak9AQ3Xi4VXuAtEdKu?cluster=devnet) |
 
-### Medición de costo de emisión de 1 Asset Core (para comparar con Taller 4 · cNFTs)
-* **TX de emisión independiente (Paso 6 · Pendiente):** `_PENDIENTE_`
-* **Asset Core emitido:** `_PENDIENTE_`
-* **Desembolso medido (delta saldo pagador en Devnet):** `_PENDIENTE_ SOL` *(estimación de esta prueba: rent de la cuenta Asset + comisiones de red/protocolo; se mide por separado de la colección y de la venta).*
+### Lectura onchain verificada con `@metaplex-foundation/mpl-core` (`fetchAssetsByCollection`)
+Los 3 Assets fueron leídos directamente desde Devnet y verificados con `owner = 3UpdhZyDqHiyevv1YaZN7ed8nqSvWBatQNnm9zLLQLNW`, `uri` pública y `PermanentFreezeDelegate = { frozen: true, authority: UpdateAuthority }`:
+
+| Asset Core | Nombre | Atributos onchain (`Attributes`) | Estado `PermanentFreezeDelegate` |
+| :--- | :--- | :--- | :--- |
+| [`68HNTP3SjKr639j8rYjk6jyD1wVa4d4nqLKDrm9FGTTq`](https://explorer.solana.com/address/68HNTP3SjKr639j8rYjk6jyD1wVa4d4nqLKDrm9FGTTq?cluster=devnet) | `Reconocimiento 1 compra` | `hito: "1"`, `cliente: "5"`, `nombre: "Mateo"`, `negocio: "Cafe WayLearn D5"`, `registro: "8ja2i1wf...UwMri"` | `frozen: true` · `UpdateAuthority` |
+| [`36ftALKa1oFQyhF3ZxNbMMpibaf1nrc4Ls1yEh39HFNE`](https://explorer.solana.com/address/36ftALKa1oFQyhF3ZxNbMMpibaf1nrc4Ls1yEh39HFNE?cluster=devnet) | `Reconocimiento 3 compras` | `hito: "3"`, `cliente: "5"`, `nombre: "Mateo"`, `negocio: "Cafe WayLearn D5"`, `registro: "8ja2i1wf...UwMri"` | `frozen: true` · `UpdateAuthority` |
+| [`BEeLRewXkFUBpYMULuEMbbxMQsak9AQ3Xi4VXuAtEdKu`](https://explorer.solana.com/address/BEeLRewXkFUBpYMULuEMbbxMQsak9AQ3Xi4VXuAtEdKu?cluster=devnet) | `Reconocimiento 1 compra` | `hito: "1"`, `cliente: "6"`, `nombre: "Sofia"`, `negocio: "Cafe WayLearn D5"`, `registro: "8ja2i1wf...UwMri"` | `frozen: true` · `UpdateAuthority` |
+
+### Medición de costos en Devnet (referencia para comparar con Taller 4 · cNFTs)
+
+| Operación medida (Devnet) | Firma | Delta saldo pagador | Detalle |
+| :--- | :--- | :--- | :--- |
+| **Creación de Colección Core** | [`MmPafNYcRnFn1jx...`](https://explorer.solana.com/tx/MmPafNYcRnFn1jx9RUAkpWikGxQbHB1PR16RLtzj2L9dXvAhejuQa3WsRrKRCGHVTzTzpN3ZMoDFCM3CSj3SgxB?cluster=devnet) | **`0.00166608 SOL`** (`1,666,080` lamports) | Rent cuenta colección + fee `10,000` lamports (2 firmas). |
+| **Emisión independiente de 1 Asset Core (Pendiente · Mateo Hito 1)** | [`3t21vG1JpzMtt41...`](https://explorer.solana.com/tx/3t21vG1JpzMtt41mmA4tDF734xQGLhwEgcVE2U1QP2v2qzyypQnNUaErXoU8JWLydt2bTqJSpBsALbXkSJXz611s?cluster=devnet) | **`0.00418716 SOL`** (`4,187,160` lamports) | **Referencia aislada de 1 Asset Core** (cuenta Asset + plugins `Attributes` y `PermanentFreezeDelegate` + fee `10,000` lamports, separado de colección y venta). |
+| **Venta + Asset Core en 1 TX atómica (Sofía Hito 1)** | [`vtZAJYUrcZMVYDQ...`](https://explorer.solana.com/tx/vtZAJYUrcZMVYDQ96XrRjkiPx91y9X71w3hyEA1Vc6crUUdZZgngszE9tCyyHqrqhpw67Mv4Zdyb5cEvS4qPhnc?cluster=devnet) | **`0.00521840 SOL`** (`5,218,400` lamports) | Incluye cuenta `Venta` + cuenta Asset Core + fee `10,000` lamports. |
+| **Venta + Asset Core en 1 TX atómica (Mateo Hito 3)** | [`5nCcUgsUdDrqZs7...`](https://explorer.solana.com/tx/5nCcUgsUdDrqZs7dChUgMdSBdDv2MyLVxkV2z9yLab6tDbi5xcHeyxqzn8GFav4LWuGaRYQqD5ERfPGUGKzXJiAE?cluster=devnet) | **`0.00522348 SOL`** (`5,223,480` lamports) | Incluye cuenta `Venta` + cuenta Asset Core + fee `10,000` lamports. |
+
+> *Nota metodológica:* Estas cifras reflejan el desembolso exacto observado en Devnet (`preBalances[0] - postBalances[0]` en cada transacción confirmada); sirven como línea base frente a la emisión en árbol de Merkle (Bubblegum V2) del Taller 4.
